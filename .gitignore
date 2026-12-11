@@ -2,12 +2,14 @@
 
 # инструкции для Claude Code
 /CLAUDE.md
+/README.md
 
 # шпаргалка по Archi
 /Archi-шпаргалка.md
 
 # исходная референтная модель (оригинал до правок)
 /model.original.archimate
+/model.archimate
 
 # исходники генератора диаграммы
 /Task3/source/
