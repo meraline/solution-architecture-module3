@@ -1,0 +1,24 @@
+@startuml
+!$PERSON_LEGEND_TEXT = "Участник"
+!$SYSTEM_LEGEND_TEXT = "Система в фокусе"
+!$EXTERNAL_SYSTEM_LEGEND_TEXT = "Система за границей аукциона"
+!$EXTERNAL_SYSTEM_FONT_COLOR = "#111827"
+!include <C4/C4_Context>
+UpdateLegendTitle("Условные обозначения")
+
+skinparam defaultFontName DejaVu Sans
+title Diamond Universe — контекст целевого онлайн-аукциона (C4, уровень 1)
+
+Person(buyer, "Покупатель алмазов", "Изучает лоты и участвует в торгах")
+Person(manager, "Менеджер аукциона", "Готовит торги и отслеживает их статус")
+System(auction, "Онлайн-аукцион Diamond Universe", "ИС «Аукцион» и витрина на серверах компании")
+System_Ext(diamonds, "ИС «Алмазы»", "Отбирает камни для аукциона")
+System_Ext(lab, "ИС «Лаборатория»", "Система внешнего подрядчика")
+
+Rel_D(buyer, auction, "Просматривает лоты и делает ставки")
+Rel_D(manager, auction, "Публикует лоты и управляет торгами")
+Rel_U(diamonds, auction, "Передаёт список лотов", "Автоматически")
+Rel_U(lab, auction, "Передаёт описание оцифрованных алмазов", "Выделенный канал")
+
+SHOW_LEGEND()
+@enduml

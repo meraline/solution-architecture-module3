@@ -1,0 +1,34 @@
+@startuml
+!$PERSON_LEGEND_TEXT = "Участник"
+!$EXTERNAL_SYSTEM_LEGEND_TEXT = "Система за границей аукциона"
+!$EXTERNAL_SYSTEM_FONT_COLOR = "#111827"
+!$CONTAINER_LEGEND_TEXT = "Контейнер"
+!$CONTAINER_FONT_COLOR = "#0D1622"
+!$SYSTEM_BOUNDARY_TYPE = "система"
+!$SYSTEM_BOUNDARY_LEGEND_TEXT = "Граница системы"
+!include <C4/C4_Container>
+UpdateLegendTitle("Условные обозначения")
+
+skinparam defaultFontName DejaVu Sans
+title Diamond Universe — контейнеры целевого онлайн-аукциона (C4, уровень 2)
+
+Person(buyer, "Покупатель алмазов")
+Person(manager, "Менеджер аукциона")
+System_Ext(diamonds, "ИС «Алмазы»")
+System_Ext(lab, "ИС «Лаборатория»")
+
+System_Boundary(auction, "Онлайн-аукцион Diamond Universe") {
+    Container(showcase, "Витрина аукциона", "Веб-приложение", "Показывает опубликованные лоты и принимает ставки")
+    Container(core, "ИС «Аукцион»", "Серверное приложение", "Готовит лоты, публикует данные и проводит торги")
+    ContainerDb(store, "Хранилище аукциона", "СУБД", "Хранит лоты, результаты оцифровки, ставки и статус торгов")
+}
+
+Rel_D(buyer, showcase, "Смотрит лоты и делает ставки", "Веб-интерфейс")
+Rel_D(manager, core, "Управляет лотами и торгами", "Интерфейс менеджера")
+Rel_D(diamonds, core, "Передаёт список лотов", "Автоматически")
+Rel_D(lab, core, "Передаёт цифровое описание камней", "Выделенный канал")
+BiRel_R(showcase, core, "Данные лотов — в витрину; ставки — в ИС «Аукцион»")
+Rel_D(core, store, "Читает и сохраняет данные аукциона")
+
+SHOW_LEGEND()
+@enduml

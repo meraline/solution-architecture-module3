@@ -1,0 +1,40 @@
+@startuml
+skinparam defaultFontName DejaVu Sans
+title Diamond Universe — классы компонента «Приём ставок» (C4, уровень 4)
+
+class BidService as "BidService\nПриём ставок" {
+    +placeBid(lotId: LotId, buyerId: BuyerId, amount: Money): Bid
+}
+
+interface LotRepository as "LotRepository\nДоступ к лотам" {
+    +findById(id: LotId): Lot
+    +save(lot: Lot): void
+}
+
+class Lot as "Lot\nЛот" {
+    -id: LotId
+    -status: LotStatus
+    +acceptBid(bid: Bid): void
+}
+
+class Bid as "Bid\nСтавка" {
+    -buyerId: BuyerId
+    -amount: Money
+}
+
+enum LotStatus as "LotStatus\nСтатус торгов по лоту" {
+    DRAFT
+    OPEN
+    CLOSED
+}
+
+BidService ..> LotRepository : загружает и сохраняет лот
+BidService ..> Lot : передаёт ставку на проверку
+Lot "1" *-- "0..*" Bid : принятые ставки
+Lot --> LotStatus : текущий статус
+
+note right of Lot
+  Ставку можно принять, только если
+  торги по этому лоту открыты (OPEN).
+end note
+@enduml

@@ -1,0 +1,41 @@
+@startuml
+!$PERSON_LEGEND_TEXT = "Участник"
+!$EXTERNAL_SYSTEM_LEGEND_TEXT = "Система за границей аукциона"
+!$EXTERNAL_SYSTEM_FONT_COLOR = "#111827"
+!$CONTAINER_LEGEND_TEXT = "Контейнер"
+!$CONTAINER_FONT_COLOR = "#0D1622"
+!$CONTAINER_BOUNDARY_TYPE = "контейнер"
+!$CONTAINER_BOUNDARY_LEGEND_TEXT = "Граница контейнера"
+!$COMPONENT_LEGEND_TEXT = "Компонент"
+!include <C4/C4_Component>
+UpdateLegendTitle("Условные обозначения")
+
+skinparam defaultFontName DejaVu Sans
+title Diamond Universe — компоненты ИС «Аукцион» (C4, уровень 3)
+
+Person(manager, "Менеджер аукциона")
+System_Ext(diamonds, "ИС «Алмазы»")
+System_Ext(lab, "ИС «Лаборатория»")
+Container(showcase, "Витрина аукциона", "Веб-приложение")
+ContainerDb(store, "Хранилище аукциона", "СУБД")
+
+Container_Boundary(core, "ИС «Аукцион»") {
+    Component(importer, "Импорт данных", "Интеграционный модуль", "Сопоставляет список лотов и цифровые описания по идентификаторам камней")
+    Component(catalog, "Управление лотами", "Прикладной модуль", "Готовит карточки и передаёт витрине данные для публикации")
+    Component(bidding, "Приём ставок", "Прикладной модуль", "Проверяет, что торги по лоту открыты, и сохраняет принятые ставки")
+    Component(control, "Управление торгами", "Прикладной модуль", "Ведёт план и меняет статус торгов по лотам")
+}
+
+Rel_D(diamonds, importer, "Передаёт список лотов")
+Rel_D(lab, importer, "Передаёт цифровые описания", "Выделенный канал")
+Rel_D(manager, catalog, "Готовит и утверждает карточки")
+Rel_D(manager, control, "Следит за планом и статусом, открывает и закрывает торги")
+Rel_D(importer, catalog, "Передаёт данные для карточек")
+Rel_R(catalog, showcase, "Публикует данные лотов")
+Rel_L(showcase, bidding, "Передаёт ставки покупателей")
+Rel_D(catalog, store, "Сохраняет лоты и описания")
+Rel_D(control, store, "Сохраняет план и статус")
+Rel_D(bidding, store, "Читает статус лота и сохраняет ставки")
+
+SHOW_LEGEND()
+@enduml
