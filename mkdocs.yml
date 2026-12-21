@@ -1,0 +1,27 @@
+site_name: Diamond Universe — архитектура онлайн-аукциона
+site_description: Документация целевого решения и диаграммы C4
+site_dir: site
+strict: true
+
+theme:
+  name: readthedocs
+  locale: ru
+
+plugins:
+  - search:
+      lang: ru
+
+hooks:
+  - scripts/mkdocs_diagrams.py
+
+exclude_docs: |
+  *.puml
+  *.plantuml
+
+nav:
+  - Главная: index.md
+  - Архитектура:
+      - 1. Контекст: architecture/context.md
+      - 2. Контейнеры: architecture/container.md
+      - 3. Компоненты: architecture/component.md
+      - 4. Код: architecture/code.md
